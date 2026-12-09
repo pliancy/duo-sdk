@@ -39,12 +39,12 @@ export class Devices {
         installation_msg?: string,
         activation_msg?: string,
     ): Promise<{ installation_msg: string }> {
-        const body: any = {}
-        const args: any = { valid_secs, install, installation_msg, activation_msg }
-        for (const key in args) {
-            // install param is a falsy value, so check for null or undefined values
-            if (args[key] !== undefined && args[key] !== null) body[key] = args[key]
-        }
+        // Duo expects these as JSON strings ("1", "3600"), not numbers
+        const body: Record<string, string> = {}
+        if (valid_secs != null) body.valid_secs = String(valid_secs)
+        if (install != null) body.install = String(install)
+        if (installation_msg != null) body.installation_msg = installation_msg
+        if (activation_msg != null) body.activation_msg = activation_msg
         const { data } = await this.http.post(
             `${this.baseUrl}/${phoneId}/send_sms_activation`,
             body,

@@ -67,6 +67,8 @@ await this.httpAgent.post('/admin/v1/users', {}, { params: { username } })
 await this.httpAgent.post('/admin/v1/users', { username })
 ```
 
+**Send numeric and `0`/`1` flag parameters as JSON strings.** Moving parameters from the query string (where everything is a string) into a JSON body changes their types. Duo's endpoints expect strings like `"1"` or `"3600"`, matching Duo's official clients, and can return 400 for JSON numbers. For example, `activation_url` and `send_sms_activation` take `{ install: '1', valid_secs: '3600' }`. Real booleans such as `preserve_existing` stay booleans.
+
 **Why this causes a 401:** The interceptor in `create-http-agent.ts` computes the v5 signature before the request is sent. For a POST, it hashes the body and puts an empty string in line 5 (the params line). When parameters are in `params` instead of the body, the server reconstructs a different canonical string — it sees the parameters in the URL and an empty body — so the signatures don't match.
 
 The correct patterns by method:

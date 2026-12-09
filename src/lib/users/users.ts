@@ -102,9 +102,9 @@ export class Users {
     ): Promise<string[]> {
         const user = await this.getByUsername(username)
         const { data } = await this.httpAgent.post(`${this.baseUrl}/${user.user_id}/bypass_codes`, {
-            count,
-            valid_secs,
-            reuse_count,
+            count: String(count),
+            valid_secs: String(valid_secs),
+            reuse_count: String(reuse_count),
             preserve_existing,
         })
 

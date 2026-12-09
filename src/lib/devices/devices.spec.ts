@@ -59,32 +59,36 @@ describe('Devices', () => {
     describe('sendSmsInstallation', () => {
         assertFailure('sendSmsInstallation', 'post', '1')
 
-        it('serializes args and sends activation sms', async () => {
+        it('sends activation sms with numeric params as strings', async () => {
             const data = { stat: 'OK', response: { installation_msg: 'sweet' } }
             const activation_msg = 'activation'
             const installation_msg = 'installation'
-            const install = 1
-            const valid_secs = 1
 
             jest.spyOn(mockHttp, 'post').mockResolvedValue({
                 data,
             })
 
             await expect(
-                devices.sendActivationSms(
-                    phoneId,
-                    valid_secs,
-                    install,
-                    installation_msg,
-                    activation_msg,
-                ),
+                devices.sendActivationSms(phoneId, 3600, 1, installation_msg, activation_msg),
             ).resolves.toEqual(data.response)
 
             expect(mockHttp.post).toHaveBeenCalledWith('/admin/v1/phones/1/send_sms_activation', {
                 activation_msg,
-                install,
+                install: '1',
                 installation_msg,
-                valid_secs,
+                valid_secs: '3600',
+            })
+        })
+
+        it('sends install 0 as "0" and omits unset params', async () => {
+            jest.spyOn(mockHttp, 'post').mockResolvedValue({
+                data: { stat: 'OK', response: {} },
+            })
+
+            await devices.sendActivationSms(phoneId, undefined, 0)
+
+            expect(mockHttp.post).toHaveBeenCalledWith('/admin/v1/phones/1/send_sms_activation', {
+                install: '0',
             })
         })
     })

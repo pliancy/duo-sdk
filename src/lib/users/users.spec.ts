@@ -95,11 +95,11 @@ describe('Users', () => {
     describe('createBypassCodes', () => {
         assertFailure('createBypassCodes', 'post', 'user', 1, 1, 1)
 
-        it('associates the user with the device', async () => {
+        it('sends numeric params to Duo as strings', async () => {
             const response = ['code', 'code']
-            const count = 1
-            const valid_secs = 1
-            const reuse_count = 1
+            const count = 2
+            const valid_secs = 3600
+            const reuse_count = 0
             const username = 'user'
 
             jest.spyOn(mockHttp, 'post').mockResolvedValue({
@@ -115,9 +115,9 @@ describe('Users', () => {
 
             expect(mockHttp.get).toHaveBeenCalledWith('/admin/v1/users', { params: { username } })
             expect(mockHttp.post).toHaveBeenCalledWith('/admin/v1/users/1/bypass_codes', {
-                count,
-                reuse_count,
-                valid_secs,
+                count: '2',
+                reuse_count: '0',
+                valid_secs: '3600',
                 preserve_existing: false,
             })
         })
