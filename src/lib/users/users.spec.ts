@@ -118,7 +118,7 @@ describe('Users', () => {
                 count: '2',
                 reuse_count: '0',
                 valid_secs: '3600',
-                preserve_existing: false,
+                preserve_existing: 'false',
             })
         })
     })
