@@ -105,7 +105,7 @@ export class Users {
             count: String(count),
             valid_secs: String(valid_secs),
             reuse_count: String(reuse_count),
-            preserve_existing,
+            preserve_existing: preserve_existing ? 'true' : 'false',
         })
 
         if (data.stat === 'FAIL') throw new Error(`${data.message}: ${data.message_detail}`)
