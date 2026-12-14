@@ -1,6 +1,6 @@
 {
   "name": "@pliancy/duo-sdk",
-  "version": "1.12.6",
+  "version": "1.12.7",
   "main": "dist/index.js",
   "license": "MIT",
   "description": "Duo SDK for Node.js",
